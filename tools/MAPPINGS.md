@@ -93,6 +93,7 @@ DB 側の `col_20..col_28` が `45,45,40,45,45,35,35,40,40` で一致。
 | col_5 / col_6 / col_8 | `blaze_type` / `blaze_skill` / `blaze_arts` | ブレイズタイプ・スキル・制御（該当9名のみ。`col_7` は未同定のため不使用） |
 | col_10 | `personal_skill.name` | 個人スキル名 → 23030 から効果文を解決 |
 | col_10 | `blocked_move_types[]` | 個人スキルの効果文にある「○○の兵種になれない」制約。該当2名のみ（ゴライアス/オルヘル）。`data/classes.json` の `move_type` と部分一致で判定するため、`騎兵・重装` のような複合値も対象になる。`move_type` は Game8 の `col_33` をそのまま保持しており、ゲーム内用語の「騎兵」は当サイトの「騎乗」と「騎兵」の両方に相当するため、3種類すべてを列挙している |
+| （手作業） | `class_fixed` / `facility_unavailable` / `level_fixed` | 兵種変更と各種施設の利用ができない5名（アウロラ＝ザ・トライデント、ジュラ／スミルノス＝ジ・アヴァタール、タホウニア＝バトルマスター、クラプカ＝ガーディアン）に `class_fixed: true` と `facility_unavailable: true`。神位3名（アウロラ／ジュラ／スミルノス）はレベルも固定のため `level_fixed: true` も付ける。Game8の元JSONに無い情報なので、`tools/build-from-game8.ps1` の `$ClassFixedNames` / `$LevelFixedNames` に名前を手作業で列挙している（BOM無しps1はANSI読みされるため、既存の `U` 関数でコードポイントから名前を作る）。表示側は `app.js` の `classUnavailable()` が加入時兵種以外を除外し、おすすめ兵種・各兵種成長率・兵種詳細のおすすめキャラクター／成長率・成長確認の兵種追加へ一貫して効く。レベル固定3名は成長確認の対象からも外れる |
 | （兵種側） | `excluded_genders[]` | 兵種の性別制約。該当2兵種のみ（天翼兵/聖天翼兵 → `["男"]`）。キャラクターの `gender` と照合する。`gender` が未設定（救世主）はどちらも除外しない |
 | col_11 | `blood_seals[]` | 血印名（`:` 区切り）→ 23030 から効果文を解決 |
 | col_12 / col_13 / col_14 | `forte_skills` / `usable_skills` / `weak_skills` | 得意 / 使用可能 / 苦手 技能 |

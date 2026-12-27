@@ -132,6 +132,9 @@
         "cha": 48
       }
     },
+    "class_fixed": true,
+    "facility_unavailable": true,
+    "level_fixed": true,
     "recruit": {
       "savior": {
         "method": "ストーリー",
@@ -6953,6 +6956,8 @@
         "cha": 25
       }
     },
+    "class_fixed": true,
+    "facility_unavailable": true,
     "recruit": {
       "savior": {
         "method": "ストーリー",
@@ -7026,6 +7031,8 @@
         "cha": 25
       }
     },
+    "class_fixed": true,
+    "facility_unavailable": true,
     "recruit": {
       "savior": {
         "method": "ストーリー",
@@ -7103,6 +7110,9 @@
         "cha": 53
       }
     },
+    "class_fixed": true,
+    "facility_unavailable": true,
+    "level_fixed": true,
     "recruit": {
       "savior": {
         "method": "ストーリー",
@@ -7170,6 +7180,9 @@
         "cha": 50
       }
     },
+    "class_fixed": true,
+    "facility_unavailable": true,
+    "level_fixed": true,
     "recruit": {
       "savior": {
         "method": "ストーリー",

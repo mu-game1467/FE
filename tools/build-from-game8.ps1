@@ -80,6 +80,24 @@ $NoClassOf = U '306E 5175 7A2E 306B 306A 308C 306A 3044'   # "...cannot become a
 # the two to four characters that precede it, then split on the comma.
 $NoClassPattern = '([\u4e00-\u9fff\u30a0-\u30ff]{2,4}?)[\u3001]?([\u4e00-\u9fff\u30a0-\u30ff]{2,4}?)?[\u3001]?' + $NoClassOf
 
+# Units that cannot change class and cannot use base facilities. This is not
+# in the Game8 source, so it is hand-mapped here (checked against the official
+# site for the three deities and PegasusKnight for the other two):
+# Aurora / Jura / Smirnos / Tahounia / Krapka. The three deities also have a
+# fixed level, so the growth checker excludes them.
+$ClassFixedNames = @(
+    (U '30A2 30A6 30ED 30E9'),
+    (U '30B8 30E5 30E9'),
+    (U '30B9 30DF 30EB 30CE 30B9'),
+    (U '30BF 30DB 30A6 30CB 30A2'),
+    (U '30AF 30E9 30D7 30AB')
+)
+$LevelFixedNames = @(
+    (U '30A2 30A6 30ED 30E9'),
+    (U '30B8 30E5 30E9'),
+    (U '30B9 30DF 30EB 30CE 30B9')
+)
+
 # id-safe slug (japanese kept as-is; these are only used as DOM ids)
 function Slug([string]$s) {
     $t = $s -replace '[^0-9A-Za-z\u3040-\u30ff\u4e00-\u9faf]+', '_'
@@ -322,6 +340,13 @@ foreach ($r in $charRows) {
         }
         if ($bstats.Count) { $init['stats'] = $bstats }
         $c['start'] = $init
+    }
+
+    # ---- class / level fixed units (hand-mapped above; not in the source) ----
+    if ($ClassFixedNames -contains $name) {
+        $c['class_fixed'] = $true
+        $c['facility_unavailable'] = $true
+        if ($LevelFixedNames -contains $name) { $c['level_fixed'] = $true }
     }
 
     # ---- recruit conditions per route (group 23028) ----

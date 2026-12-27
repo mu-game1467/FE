@@ -374,6 +374,8 @@ function renderCharacter(item) {
     if (item.blaze_type) badges.push(`<span class="tag tag-blaze">${esc(item.blaze_type)}</span>`);
     if (item.blaze_skill) badges.push(`<span class="tag tag-blaze">${esc(item.blaze_skill)}</span>`);
     if (item.blaze_arts) badges.push(`<span class="tag tag-blaze">${esc(item.blaze_arts)}</span>`);
+    if (item.class_fixed) badges.push('<span class="tag">兵種固定</span>');
+    if (item.level_fixed) badges.push('<span class="tag">レベル固定</span>');
 
     const skills = [];
     if (item.personal_skill) {
@@ -1293,12 +1295,18 @@ function skillGradeList(grades) {
 /**
  * このキャラクターになれない兵種か。
  *
- * 2つの理由がある。1つめは移動タイプ: ゴライアスの「重量級の戦士」と
- * オルヘルの「堅牢堅固」は「騎兵、飛行の兵種になれない」。move_type は
- * "騎兵・重装" のように複合値になりうるので、部分一致で判定する。
- * 2つめは性別: 天翼兵・聖天翼兵は男子になれない。
+ * 3つの理由がある。1つめは兵種固定: アウロラ / ジュラ / スミルノス /
+ * タホウニア / クラプカは兵種変更ができないので、加入時の兵種以外は
+ * すべて対象外（class_fixed）。2つめは移動タイプ: ゴライアスの
+ * 「重量級の戦士」とオルヘルの「堅牢堅固」は「騎兵、飛行の兵種に
+ * なれない」。move_type は "騎兵・重装" のように複合値になりうるので、
+ * 部分一致で判定する。3つめは性別: 天翼兵・聖天翼兵は男子になれない。
  */
 function classUnavailable(character, cls) {
+    if (character && character.class_fixed) {
+        const startClass = character.start && character.start.class;
+        if (!cls || (cls.name !== startClass && cls.id !== startClass)) return true;
+    }
     const genders = [].concat((cls && cls.excluded_genders) || []);
     // 性別が未設定（救世主など）はどちらにも該当しないため、両方とも対象とする
     if (genders.length && genders.includes(character && character.gender)) return true;
@@ -1309,12 +1317,22 @@ function classUnavailable(character, cls) {
 }
 
 /**
- * このキャラクターがなれない兵種の注記。2種類ある。
- * 1つめは移動タイプ（個人スキルの効果）: ゴライアス / オルヘル
- * 2つめは性別（兵種側の制約）: 男子は天翼兵・聖天翼兵になれない
+ * このキャラクターがなれない兵種の注記。3種類ある。
+ * 1つめは兵種固定（class_fixed）: 加入時の兵種から変更できず、各種施設も
+ * 利用できない。神位3名はレベルも固定（level_fixed）。
+ * 2つめは移動タイプ（個人スキルの効果）: ゴライアス / オルヘル
+ * 3つめは性別（兵種側の制約）: 男子は天翼兵・聖天翼兵になれない
  * classes を渡すと性別で閉ざされている兵種名を列挙できる。
  */
 function blockedNote(character, classes) {
+    if (character && character.class_fixed) {
+        const startClass = (character.start && character.start.class) || '';
+        const bits = [`<strong>${esc(startClass)}</strong> に兵種が固定されており、兵種変更` +
+            `${character.facility_unavailable ? 'と各種施設の利用' : ''}ができません`];
+        if (character.level_fixed) bits.push('レベルも固定です');
+        bits.push('おすすめ兵種・この兵種になった場合の成長率は、この固定兵種のみを表示しています');
+        return `<p class="blocked-note">${bits.join('。')}。</p>`;
+    }
     const parts = [];
     const blocked = [].concat((character && character.blocked_move_types) || []);
     if (blocked.length) {
@@ -1696,6 +1714,9 @@ function renderCharacterDetail(character, classes, container, extra) {
     if (character.blaze_type) badges.push(`<span class="tag tag-blaze">${esc(character.blaze_type)}</span>`);
     if (character.blaze_skill) badges.push(`<span class="tag tag-blaze">${esc(character.blaze_skill)}</span>`);
     if (character.blaze_arts) badges.push(`<span class="tag tag-blaze">${esc(character.blaze_arts)}</span>`);
+    if (character.class_fixed) badges.push('<span class="tag">兵種固定</span>');
+    if (character.level_fixed) badges.push('<span class="tag">レベル固定</span>');
+    if (character.facility_unavailable) badges.push('<span class="tag">施設利用不可</span>');
 
     // values already carry their own markup here, hence rows(own, true)
     const own = [];
@@ -1738,7 +1759,8 @@ function renderCharacterDetail(character, classes, container, extra) {
                 <a class="backlink" href="../">← キャラクター一覧</a>
             </header>
 
-            ${character.start ? `<p class="page-note"><a href="${esc(assetUrl('growth/?char=' + encodeURIComponent(character.id)))}">🌱 成長確認ツールでこのキャラを判定する</a></p>` : ''}
+            ${character.start && !character.level_fixed ? `<p class="page-note"><a href="${esc(assetUrl('growth/?char=' + encodeURIComponent(character.id)))}">🌱 成長確認ツールでこのキャラを判定する</a></p>` : ''}
+            ${character.level_fixed ? '<p class="page-note">レベル固定のため、成長確認ツールの対象外です。</p>' : ''}
 
             <section class="panel">
                 <h3>成長率 <span class="muted">合計 ${esc(growth.total)}</span></h3>
@@ -1768,23 +1790,23 @@ function renderCharacterDetail(character, classes, container, extra) {
             <section class="panel">
                 <h3>おすすめ兵種</h3>
                 ${blockedNote(character, classes)}
-                <p class="muted">このキャラクターの得意技能を各兵種の主要技能・選択技能と突き合わせたものです。主要技能か選択技能のどちらかに一致していればおすすめになります（選択技能はどれか1つを満たせばよい）。まず、避けられない<strong>主要技能</strong>が苦手の兵種を最後にし、その中で一致している得意の上位のものほど上位になります（同じ階級の中では、一致した得意の個数 → 選択技能の苦手を含まない → 選択技能の等級が高い → 成長ボーナスが高い の順）。「一致した得意」はこの兵種が使える得意をすべて表示し、主要技能・選択技能の欄で、このキャラクターの得意と重なるものを濃く、苦手なら赤く表示しています。選択技能の苦手は別の選択技能を選べば避けられるため、順位では下位の判定として扱います。</p>
-                <div class="toolbar-inner">
+                ${character.class_fixed ? '<p class="muted">兵種変更ができないため、固定兵種だけを表示しています。</p>' : `<p class="muted">このキャラクターの得意技能を各兵種の主要技能・選択技能と突き合わせたものです。主要技能か選択技能のどちらかに一致していればおすすめになります（選択技能はどれか1つを満たせばよい）。まず、避けられない<strong>主要技能</strong>が苦手の兵種を最後にし、その中で一致している得意の上位のものほど上位になります（同じ階級の中では、一致した得意の個数 → 選択技能の苦手を含まない → 選択技能の等級が高い → 成長ボーナスが高い の順）。「一致した得意」はこの兵種が使える得意をすべて表示し、主要技能・選択技能の欄で、このキャラクターの得意と重なるものを濃く、苦手なら赤く表示しています。選択技能の苦手は別の選択技能を選べば避けられるため、順位では下位の判定として扱います。</p>`}
+                ${character.class_fixed ? '' : `<div class="toolbar-inner">
                     <label class="control">
                         <span>階級ごとの表示</span>
                         <select id="rec-limit">
                             ${REC_LIMIT_OPTIONS.map((n) => `<option value="${n}"${n === recommend.limit ? ' selected' : ''}>${n === 0 ? 'すべて' : `${n}件`}</option>`).join('')}
                         </select>
                     </label>
-                </div>
+                </div>`}
                 <div id="detail-reco">${recommendTable(character, classes)}</div>
             </section>
 
             <section class="panel">
-                <h3>このキャラクターが各兵種になった場合の成長率</h3>
+                <h3>${character.class_fixed ? '固定兵種での成長率' : 'このキャラクターが各兵種になった場合の成長率'}</h3>
                 ${blockedNote(character, classes)}
-                <p class="muted">素の成長率に各兵種の成長ボーナスを加えた値です。色付きの数値は素からの増減を示します。${esc(bestTotalNote(maxTotalRows(classGrowthRows(character, classes), 'growth', 'total'), '兵種'))}</p>
-                <div class="toolbar-inner">
+                <p class="muted">素の成長率に${character.class_fixed ? '固定兵種' : '各兵種'}の成長ボーナスを加えた値です。色付きの数値は素からの増減を示します。${character.class_fixed ? '' : esc(bestTotalNote(maxTotalRows(classGrowthRows(character, classes), 'growth', 'total'), '兵種'))}</p>
+                ${character.class_fixed ? '' : `<div class="toolbar-inner">
                     <label class="control">
                         <span>階級</span>
                         <select id="detail-tier">
@@ -1800,7 +1822,7 @@ function renderCharacterDetail(character, classes, container, extra) {
                             <option value="name"${detail.order === 'name' ? ' selected' : ''}>名前順</option>
                         </select>
                     </label>
-                </div>
+                </div>`}
                 <div id="detail-classes">${classGrowthTable(character, classes)}</div>
             </section>
         </div>`;
@@ -2007,7 +2029,7 @@ function renderClassDetail(cls, characters, container) {
 
             <section class="panel">
                 <h3>おすすめキャラクター</h3>
-                <p class="muted">この兵種の主要技能・選択技能に一致するキャラクターです。キャラクター詳細のおすすめ兵種と同じ判定で、まず<strong>主要技能</strong>が苦手のキャラクターを最後にし、その中で一致している得意の上位のものほど上位になります（同じ基準の中では、一致した得意の個数 → 選択技能の苦手を含まない → 選択技能の等級が高い → 成長率が高い の順）。主要技能・選択技能の欄の上の説明どおり、得意と重なる技能は濃く、苦手なら赤く表示しています。</p>
+                <p class="muted">この兵種の主要技能・選択技能に一致するキャラクターです。キャラクター詳細のおすすめ兵種と同じ判定で、まず<strong>主要技能</strong>が苦手のキャラクターを最後にし、その中で一致している得意の上位のものほど上位になります（同じ基準の中では、一致した得意の個数 → 選択技能の苦手を含まない → 選択技能の等級が高い → 成長率が高い の順）。主要技能・選択技能の欄の上の説明どおり、得意と重なる技能は濃く、苦手なら赤く表示しています。兵種固定のキャラクターは、その固定兵種のページにだけ表示されます。</p>
                 <div class="toolbar-inner">
                     <label class="control">
                         <span>主要技能</span>
@@ -2029,7 +2051,7 @@ function renderClassDetail(cls, characters, container) {
 
             <section class="panel">
                 <h3>この兵種になった場合の成長率</h3>
-                <p class="muted">各キャラクターの素の成長率に、この兵種の成長ボーナス（全キャラクター共通 合計 +${esc(bonusTotal(cls))}）を加えた値です。ステータスごとに、そのステータスで<strong>最も高いキャラクター</strong>の枠で囲みで表示しています。素からの増減は数字の横に小さく表示します。${esc(bestTotalNote(maxTotalRows(classBenefitRows(cls, characters), 'merged', 'total'), 'キャラクター'))}</p>
+                <p class="muted">各キャラクターの素の成長率に、この兵種の成長ボーナス（全キャラクター共通 合計 +${esc(bonusTotal(cls))}）を加えた値です。ステータスごとに、そのステータスで<strong>最も高いキャラクター</strong>の枠で囲みで表示しています。素からの増減は数字の横に小さく表示します。兵種固定のキャラクターは、その固定兵種のページにだけ表示されます。${esc(bestTotalNote(maxTotalRows(classBenefitRows(cls, characters), 'merged', 'total'), 'キャラクター'))}</p>
                 <div class="toolbar-inner">
                     <label class="control">
                         <span>並び替え</span>
@@ -3146,14 +3168,15 @@ function growthRateFor(ch, cls, key) {
  */
 function growthPlan() {
     const ch = growthChar();
-    if (!ch || !ch.start) return null;
+    if (!ch || !ch.start || ch.level_fixed) return null;
     const joinLv = ch.start.level;
     let current = Math.round(Number(state.growth.currentLevel));
     if (!Number.isFinite(current)) current = joinLv;
     current = Math.max(joinLv, Math.min(GROWTH_MAX_LV, current));
     const segs = [{ cls: growthClass(ch.start.class), from: joinLv, to: current }];
     let prev = joinLv;
-    (state.growth.segments || []).forEach((seg) => {
+    // 兵種固定のキャラは区間を追加できない。保存済みの区間があっても無視する
+    (ch.class_fixed ? [] : (state.growth.segments || [])).forEach((seg) => {
         const cls = growthClass(seg.classId);
         if (!cls) return;
         let from = Math.round(Number(seg.from));
@@ -3326,6 +3349,8 @@ function loadGrowthState() {
         }
     }
     if (state.growth.charId && !growthChar()) growthSelect('');
+    const selected = growthChar();
+    if (selected && selected.class_fixed) state.growth.segments = [];
 }
 
 /* ------------------------------------------------- growth rendering -- */
@@ -3353,7 +3378,7 @@ function renderGrowth() {
                     <select id="grow-char"><option value="">選択してください</option>${options}</select>
                 </label>
             </div>
-            <p class="muted">加入時の能力値が確認できる${pool.length}名が対象です。因果融合した後の能力値は判定できません。</p>
+            <p class="muted">加入時の能力値が確認できる${pool.length}名が対象です。レベル固定のキャラクターは対象外です。因果融合した後の能力値は判定できません。</p>
         </section>
         ${plan ? growthSetupHtml(plan) : ''}
         ${plan ? growthExpectedHtml(plan) : ''}
@@ -3367,7 +3392,7 @@ function renderGrowth() {
 function growthSetupHtml(plan) {
     const ch = plan.ch;
     const startStats = STATS.map((s) => `${s.label}${esc(statValue(ch.start.stats, s.key))}`).join(' ');
-    const segRows = (state.growth.segments || []).map((seg, i) => `
+    const segRows = (ch.class_fixed ? [] : (state.growth.segments || [])).map((seg, i) => `
         <div class="grow-row">
             <span class="grow-row-label">Lv</span>
             <input type="number" class="grow-num" data-grow-from="${i}" min="${plan.joinLv + 1}" max="${plan.current}" value="${esc(seg.from)}">
@@ -3383,11 +3408,13 @@ function growthSetupHtml(plan) {
             <p class="muted">加入: Lv${esc(plan.joinLv)} ${esc(ch.start.class)} ／ ${startStats}</p>
             ${segRows}
             <div class="grow-row">
-                <button type="button" class="copy-btn" id="grow-add">＋兵種を追加</button>
+                ${ch.class_fixed ? '' : '<button type="button" class="copy-btn" id="grow-add">＋兵種を追加</button>'}
                 <span class="grow-row-label">現在 Lv</span>
                 <input type="number" class="grow-num" id="grow-lv" min="${plan.joinLv}" max="${GROWTH_MAX_LV}" value="${esc(plan.current)}">
             </div>
-            <p class="muted">兵種を変えたLvと兵種を足していき、最後に現在Lvを入れてください。成長率は区間ごとに「キャラの成長率＋兵種の成長ボーナス」で切り替わります。</p>
+            ${ch.class_fixed
+                ? '<p class="muted">兵種固定のため兵種変更の区間は追加できません。現在Lvを入れてください。成長率は「キャラの成長率＋固定兵種の成長ボーナス」で計算します。</p>'
+                : '<p class="muted">兵種を変えたLvと兵種を足していき、最後に現在Lvを入れてください。成長率は区間ごとに「キャラの成長率＋兵種の成長ボーナス」で切り替わります。</p>'}
         </section>`;
 }
 
@@ -3736,8 +3763,9 @@ async function loadGrowthPage() {
             fetchJson({ file: 'data/characters.json' }),
             fetchJson({ file: 'data/classes.json' })
         ]);
-        // 初期値（登場時ステータス）が無いキャラクターは計算できない
-        state.growthCharacters = (characters || []).filter((c) => c.start && c.start.stats);
+        // 初期値（登場時ステータス）が無いキャラクターは計算できない。
+        // レベル固定（神位3名）は成長判定の対象外
+        state.growthCharacters = (characters || []).filter((c) => c.start && c.start.stats && !c.level_fixed);
         state.growthClasses = classes || [];
     } catch (error) {
         console.error('Failed to load the growth checker data', error);
