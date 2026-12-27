@@ -3813,7 +3813,12 @@ async function fetchJson(page) {
     let lastError = null;
     for (const candidate of dataCandidates(page.file)) {
         try {
-            const response = await fetch(candidate);
+            // GitHub Pages serves data/*.json with max-age=600, so a plain
+            // fetch can keep showing the previous data for up to 10 minutes
+            // after an update. no-cache revalidates with the server (ETag)
+            // on every load, so a reload picks up new data right away while
+            // unchanged files still come back as a cheap 304.
+            const response = await fetch(candidate, { cache: 'no-cache' });
             if (response.ok) return await response.json();
             lastError = new Error(`${candidate} -> ${response.status}`);
         } catch (error) {
@@ -3928,7 +3933,7 @@ async function loadMeta() {
     const host = metaHost();
     if (!host) return;
     try {
-        const response = await fetch(assetUrl('data/meta.json'));
+        const response = await fetch(assetUrl('data/meta.json'), { cache: 'no-cache' });
         if (!response.ok) return;
         const meta = await response.json();
         if (!meta || !meta.generated_at) return;
