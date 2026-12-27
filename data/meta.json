@@ -1,10 +1,14 @@
 {
-  "generated_at":  "2026-10-03T15:53:16Z",
-  "counts":  {
-    "characters":  64,
-    "classes":  60,
-    "skills":  247,
-    "events":  22
+  "generated_at": "2026-12-27T15:22:00Z",
+  "counts": {
+    "characters": 67,
+    "classes": 60,
+    "skills": 311,
+    "events": 22,
+    "weapons": 99,
+    "arts": 367,
+    "magic": 45,
+    "gear": 31
   },
-  "source_url":  "https://assets.game8.jp/tools/script_template/fe_banshisenko_ikusei_sim.json"
+  "source_url": "https://assets.game8.jp/tools/script_template/fe_banshisenko_ikusei_sim.json"
 }

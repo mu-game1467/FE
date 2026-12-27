@@ -35,8 +35,8 @@ HTML の取得は `tools\fetch-pages.ps1` が一括で行う。新しいサイ�
 
 | ファイル | 件数 | 主なキー |
 |----------|------|----------|
-| `weapons.json` | 88 | `kind` `cursed` `power` `hit` `crit` `curse_power` `weight` `avoid` `range` `required` `durability` `price` `shop` `effect` |
-| `arts.json` | 181 | `skill` `special` `cost` `power` `hit` `crit` `range` `target` `effect` `requires` `learnable` |
+| `weapons.json` | 99 | `kind` `cursed` `power` `hit` `crit` `curse_power` `weight` `avoid` `range` `required` `durability` `price` `shop` `effect` |
+| `arts.json` | 367 | `skill` `special` `cost` `power` `hit` `crit` `range` `target` `effect` `requires` `learnable` |
 | `magic.json` | 45 | `element` `kind` `power` `hit` `crit` `avoid` `weight` `range` `uses` `effect` `learnable` |
 
 系統はページ内の日本語表記をそのまま使う（`wp1`=剣術 … `wp8`=黒魔術）。
@@ -68,11 +68,11 @@ Game8 側の同じ魔法のページ（例: <https://game8.jp/fe-banshisenko/818
 
 | id | 内容 | 件数 |
 |----|------|------|
-| 23026 | キャラクター（成長率・技能・血印・声優など） | 74（うち成長率あり 64） |
-| 23028 | 加入条件（ルート別 11列ブロック × 4ルート + 救世主編） | 72 |
+| 23026 | キャラクター（成長率・技能・血印・声優など） | 76（うち成長率あり 67） |
+| 23028 | 加入条件（ルート別 11列ブロック × 4ルート + 救世主編） | 74 |
 | 23029 | 兵種（クラス） | 60 |
-| 23030 | 個人スキル・血印・ルーツ・ブレイズ系 | 133 |
-| 23049 | 登場時の兵種・レベル・ステータス | 71（うち有効 56） |
+| 23030 | 個人スキル・血印・ルーツ・ブレイズ系 | 137 |
+| 23049 | 登場時の兵種・レベル・ステータス | 76 |
 
 ## ステータス列の並び順
 
@@ -165,8 +165,8 @@ Game8 側の元 JSON に数値が入っていない（または空の）ため�
 取り直す必要があれば `-Download` で再取得し、上記キーの有無を確認すること。
 画面側（`app.js` の `blazeValueNote`）は数値が無いときだけ理由を明示する。
 
-出力先の `skills.json` には、ここから得た 133 件に、兵種グループから取った
-兵種スキル・マスタースキル 114 件を加えた計 247 件を収録。
+出力先の `skills.json` には、ここから得た 137 件に、兵種グループから取った
+兵種スキル・マスタースキル 114 件と、手作業で追加した兵種スキル詳細 60 件を加えた計 311 件を収録。
 
 ## 登場時ステータス (23049)
 
