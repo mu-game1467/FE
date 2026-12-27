@@ -36,7 +36,7 @@ HTML の取得は `tools\fetch-pages.ps1` が一括で行う。新しいサイ�
 | ファイル | 件数 | 主なキー |
 |----------|------|----------|
 | `weapons.json` | 99 | `kind` `cursed` `power` `hit` `crit` `curse_power` `weight` `avoid` `range` `required` `durability` `price` `shop` `effect` |
-| `arts.json` | 367 | `skill` `special` `cost` `power` `hit` `crit` `range` `target` `effect` `requires` `learnable` |
+| `arts.json` | 368 | `skill` `special` `cost` `power` `hit` `crit` `range` `target` `effect` `requires` `learnable` |
 | `magic.json` | 45 | `element` `kind` `power` `hit` `crit` `avoid` `weight` `range` `uses` `effect` `learnable` |
 
 系統はページ内の日本語表記をそのまま使う（`wp1`=剣術 … `wp8`=黒魔術）。
@@ -173,3 +173,22 @@ Game8 側の元 JSON に数値が入っていない（または空の）ため�
 
 `col_1` = 登場兵種、`col_2` = 登場レベル（主人公と1章加入は1、8章加入は8、12章は12、23章は23、45章は45）、
 `col_3`–`col_11` = ステータス（並び順は上記と同じ）。
+
+### 追加キャラ4名の習得データ（手作業補完）
+
+アウロラ／ジュラ／スミルノス／アンナは GameWith の習得者一覧に載っていないため、
+`magic.json` / `arts.json` / `class_skills.json` の `learnable` と
+`characters.json` の `magic_ranks` / `usable_skills` を手作業で補完した
+（2026-12-28）。出典は AppMedia の各キャラページ（神位3名は初期習得一覧）と
+天馬騎士団Wiki のユニット/アンナ（習得スキル・戦技・魔法の表）。
+
+- 神位3名はレベル・技能固定で加入時に全て覚えているため、条件は
+  「白魔術初期」「槍術初期」「歩兵初期」等の初期表記に統一した。
+- アンナは通常キャラと同じ技能ランク条件（黒魔術D〜A 等）。
+- `arts.json` の「魔法指揮++」はエントリ自体が無かったため追加した
+  （効果は天馬騎士団Wiki 戦技/指揮術・重装術。戦技は368件）。
+- `class_skills.json` は移動系（歩兵・馬・重装・飛行）のみ収録する既存方針に
+  合わせ、指揮術の陣形・戦術系スキルは入れていない。
+- `build-from-gamewith.ps1` は再生成時に既存JSONからこの4名の `learnable` 行と
+  手作業エントリを保持する（`Preserve-ManualLearners`）。
+  `class_skills.json` には生成スクリプトが無いため、手作業分はそのまま残る。

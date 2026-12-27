@@ -398,6 +398,26 @@
         "name": "アスワン",
         "condition": "白魔術D",
         "url": "https://gamewith.jp/fefw/577918"
+      },
+      {
+        "name": "アウロラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
+      },
+      {
+        "name": "アンナ",
+        "condition": "白魔術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -549,6 +569,16 @@
         "name": "クラプカ",
         "condition": "黒魔術C",
         "url": "https://gamewith.jp/fefw/577935"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
+      },
+      {
+        "name": "アンナ",
+        "condition": "黒魔術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -731,6 +761,21 @@
         "name": "アスワン",
         "condition": "白魔術C",
         "url": "https://gamewith.jp/fefw/577918"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
+      },
+      {
+        "name": "アンナ",
+        "condition": "白魔術C",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -1172,6 +1217,21 @@
         "name": "クラプカ",
         "condition": "白魔術A",
         "url": "https://gamewith.jp/fefw/577935"
+      },
+      {
+        "name": "アウロラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
+      },
+      {
+        "name": "アンナ",
+        "condition": "白魔術B",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -1308,6 +1368,16 @@
         "name": "ペペ",
         "condition": "黒魔術C",
         "url": "https://gamewith.jp/fefw/577338"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
+      },
+      {
+        "name": "アンナ",
+        "condition": "黒魔術C",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -1405,6 +1475,11 @@
         "name": "ネイサン",
         "condition": "白魔術B",
         "url": "https://gamewith.jp/fefw/577895"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
       }
     ]
   },
@@ -1591,6 +1666,11 @@
         "name": "クラプカ",
         "condition": "黒魔術B",
         "url": "https://gamewith.jp/fefw/577935"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
       }
     ]
   },
@@ -1965,6 +2045,16 @@
         "name": "ロレッタ",
         "condition": "白魔術A",
         "url": "https://gamewith.jp/fefw/577378"
+      },
+      {
+        "name": "アウロラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
       }
     ]
   },
@@ -2026,6 +2116,11 @@
         "name": "イニオニ",
         "condition": "白魔術A",
         "url": "https://gamewith.jp/fefw/577379"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
       }
     ]
   },
@@ -2087,6 +2182,16 @@
         "name": "アスワン",
         "condition": "白魔術A",
         "url": "https://gamewith.jp/fefw/577918"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
       }
     ]
   },
@@ -2118,6 +2223,11 @@
         "name": "オルヘル",
         "condition": "黒魔術S",
         "url": "https://gamewith.jp/fefw/577374"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
       }
     ]
   },
@@ -2179,6 +2289,16 @@
         "name": "ネイサン",
         "condition": "白魔術A",
         "url": "https://gamewith.jp/fefw/577895"
+      },
+      {
+        "name": "アウロラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
+      },
+      {
+        "name": "アンナ",
+        "condition": "白魔術A",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -2431,6 +2551,11 @@
         "name": "タホウニア",
         "condition": "黒魔術A",
         "url": "https://gamewith.jp/fefw/577917"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
       }
     ]
   },
@@ -2487,6 +2612,16 @@
         "name": "ザーコネ",
         "condition": "白魔術A",
         "url": "https://gamewith.jp/fefw/577292"
+      },
+      {
+        "name": "アウロラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
       }
     ]
   },
@@ -2623,6 +2758,11 @@
         "name": "ペペ",
         "condition": "黒魔術A",
         "url": "https://gamewith.jp/fefw/577338"
+      },
+      {
+        "name": "アンナ",
+        "condition": "黒魔術A",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -2771,7 +2911,13 @@
     "range": "1-2",
     "uses": 3,
     "effect": "全てを浄化する炎の最上級魔法",
-    "learnable": []
+    "learnable": [
+      {
+        "name": "スミルノス",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
+      }
+    ]
   },
   {
     "id": "32",
@@ -2902,6 +3048,11 @@
         "name": "クラプカ",
         "condition": "白魔術C",
         "url": "https://gamewith.jp/fefw/577935"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
       }
     ]
   },
@@ -3155,6 +3306,21 @@
         "name": "クラプカ",
         "condition": "黒魔術A",
         "url": "https://gamewith.jp/fefw/577935"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
+      },
+      {
+        "name": "アンナ",
+        "condition": "黒魔術B",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -3216,6 +3382,11 @@
         "name": "ゴライアス",
         "condition": "白魔術A",
         "url": "https://gamewith.jp/fefw/577291"
+      },
+      {
+        "name": "ジュラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
       }
     ]
   },
@@ -3247,6 +3418,11 @@
         "name": "ダンテ",
         "condition": "黒魔術S",
         "url": "https://gamewith.jp/fefw/577305"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
       }
     ]
   },
@@ -3263,7 +3439,18 @@
     "range": "1-2",
     "uses": 1,
     "effect": "永遠の冬をもたらす最上級魔法",
-    "learnable": []
+    "learnable": [
+      {
+        "name": "ジュラ",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "黒魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
+      }
+    ]
   },
   {
     "id": "40",
@@ -3375,6 +3562,11 @@
         "name": "オルヘル",
         "condition": "白魔術初期",
         "url": "https://gamewith.jp/fefw/577374"
+      },
+      {
+        "name": "アウロラ",
+        "condition": "白魔術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
       }
     ]
   },

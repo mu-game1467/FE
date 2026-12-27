@@ -387,6 +387,34 @@ function Write-Json {
     [IO.File]::WriteAllText($Path, ($res.TrimEnd() + [char]10), $utf8)
 }
 
+# --- preserve hand-completed learnable rows --------------------------------
+# Anna and the three gods (Aurora / Jura / Smirnos) are missing from the
+# GameWith learnable lists, so their rows were completed by hand from
+# AppMedia / PegasusKnight (see tools/MAPPINGS.md). Keep those rows (and any
+# entry that exists only for them, e.g. the ++ command art) when regenerating.
+$ManualLearners = @(
+    (U @(0x30A2, 0x30A6, 0x30ED, 0x30E9))
+    (U @(0x30B8, 0x30E5, 0x30E9))
+    (U @(0x30B9, 0x30DF, 0x30EB, 0x30CE, 0x30B9))
+    (U @(0x30A2, 0x30F3, 0x30CA))
+)
+function Preserve-ManualLearners {
+    param($New, [string]$Path)
+    if (-not (Test-Path $Path)) { return }
+    $old = [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) | ConvertFrom-Json
+    foreach ($entry in @($old)) {
+        $manual = @($entry.learnable | Where-Object { $ManualLearners -contains $_.name })
+        if (-not $manual.Count) { continue }
+        $target = $null
+        foreach ($cand in $New) { if ($cand.name -eq $entry.name) { $target = $cand; break } }
+        if (-not $target) { [void]$New.Add($entry); continue }
+        $kept = @($target.learnable | Where-Object { $ManualLearners -notcontains $_.name })
+        $target.learnable = @($kept + $manual)
+    }
+}
+Preserve-ManualLearners $magic (Join-Path $outDir 'magic.json')
+Preserve-ManualLearners $arts  (Join-Path $outDir 'arts.json')
+
 Write-Json $magic   (Join-Path $outDir 'magic.json')
 Write-Json $arts    (Join-Path $outDir 'arts.json')
 Write-Json $weapons (Join-Path $outDir 'weapons.json')

@@ -212,6 +212,11 @@
         "name": "イシュマール",
         "condition": "槍術A",
         "url": null
+      },
+      {
+        "name": "アンナ",
+        "condition": "槍術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -746,6 +751,11 @@
         "name": "タホウニア",
         "condition": "格闘術D",
         "url": "https://game8.jp/fe-banshisenko/816903"
+      },
+      {
+        "name": "アンナ",
+        "condition": "格闘術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -1018,6 +1028,11 @@
         "name": "コウカ",
         "condition": "弓術D",
         "url": "https://gamewith.jp/fefw/577535"
+      },
+      {
+        "name": "アンナ",
+        "condition": "弓術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -1094,6 +1109,11 @@
         "name": "ペペ",
         "condition": "剣術D",
         "url": "https://game8.jp/fe-banshisenko/816449"
+      },
+      {
+        "name": "アンナ",
+        "condition": "剣術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -1666,6 +1686,11 @@
         "name": "トビヤス",
         "condition": "斧術D",
         "url": "https://gamewith.jp/fefw/577313"
+      },
+      {
+        "name": "アンナ",
+        "condition": "斧術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -1808,6 +1833,11 @@
         "name": "コウカ",
         "condition": "弓術C",
         "url": "https://gamewith.jp/fefw/577535"
+      },
+      {
+        "name": "アンナ",
+        "condition": "弓術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -2029,8 +2059,8 @@
       },
       {
         "name": "アウロラ",
-        "condition": "槍術S",
-        "url": "https://gamewith.jp/fefw/595772"
+        "condition": "槍術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
       }
     ]
   },
@@ -2923,6 +2953,11 @@
         "name": "ベンディッツ",
         "condition": "剣術C",
         "url": "https://gamewith.jp/fefw/577297"
+      },
+      {
+        "name": "アンナ",
+        "condition": "剣術C",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -3207,6 +3242,11 @@
         "name": "アナトリア",
         "condition": "弓術B",
         "url": "https://gamewith.jp/fefw/577372"
+      },
+      {
+        "name": "アンナ",
+        "condition": "弓術B",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -3374,6 +3414,16 @@
         "name": "タリムーン",
         "condition": "格闘術C",
         "url": "https://game8.jp/fe-banshisenko/816883"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "格闘術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
+      },
+      {
+        "name": "アンナ",
+        "condition": "格闘術C",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -3567,6 +3617,11 @@
         "name": "ピーテル",
         "condition": "槍術B",
         "url": "https://gamewith.jp/fefw/577320"
+      },
+      {
+        "name": "アンナ",
+        "condition": "槍術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -4877,8 +4932,8 @@
       },
       {
         "name": "アウロラ",
-        "condition": "槍術S",
-        "url": "https://gamewith.jp/fefw/595772"
+        "condition": "槍術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
       }
     ]
   },
@@ -4975,6 +5030,11 @@
         "name": "クラプカ",
         "condition": "剣術A",
         "url": "https://gamewith.jp/fefw/577935"
+      },
+      {
+        "name": "アンナ",
+        "condition": "剣術A",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -5100,8 +5160,13 @@
       },
       {
         "name": "アウロラ",
-        "condition": "槍術S",
-        "url": "https://gamewith.jp/fefw/595772"
+        "condition": "槍術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
+      },
+      {
+        "name": "アンナ",
+        "condition": "槍術A",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -5836,6 +5901,11 @@
         "name": "ヨーカイ",
         "condition": "格闘術C",
         "url": "https://gamewith.jp/fefw/577295"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "格闘術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
       }
     ]
   },
@@ -6599,6 +6669,11 @@
         "name": "アナトリア",
         "condition": "槍術C",
         "url": "https://gamewith.jp/fefw/577372"
+      },
+      {
+        "name": "アンナ",
+        "condition": "槍術D",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -7333,6 +7408,11 @@
         "name": "タホウニア",
         "condition": "斧術C",
         "url": "https://game8.jp/fe-banshisenko/816903"
+      },
+      {
+        "name": "アンナ",
+        "condition": "斧術C",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -7465,6 +7545,11 @@
         "name": "キリーク",
         "condition": "斧術C",
         "url": "https://gamewith.jp/fefw/577615"
+      },
+      {
+        "name": "アンナ",
+        "condition": "斧術B",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -7715,6 +7800,11 @@
         "name": "アスワン",
         "condition": "斧術B",
         "url": "https://game8.jp/fe-banshisenko/816902"
+      },
+      {
+        "name": "アンナ",
+        "condition": "斧術A",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -8177,6 +8267,11 @@
         "name": "コウカ",
         "condition": "剣術C",
         "url": "https://gamewith.jp/fefw/577535"
+      },
+      {
+        "name": "アンナ",
+        "condition": "剣術B",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -8543,8 +8638,8 @@
       },
       {
         "name": "ジュラ",
-        "condition": "指揮術S",
-        "url": "https://gamewith.jp/fefw/595770"
+        "condition": "指揮術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657803"
       }
     ]
   },
@@ -9023,8 +9118,8 @@
       },
       {
         "name": "アウロラ",
-        "condition": "槍術S",
-        "url": "https://gamewith.jp/fefw/595772"
+        "condition": "槍術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
       }
     ]
   },
@@ -9765,6 +9860,11 @@
         "name": "フィアナ",
         "condition": "格闘術A",
         "url": "https://gamewith.jp/fefw/577288"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "格闘術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
       }
     ]
   },
@@ -10172,6 +10272,11 @@
         "name": "コウカ",
         "condition": "格闘術B",
         "url": "https://gamewith.jp/fefw/577535"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "格闘術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
       }
     ]
   },
@@ -10294,6 +10399,11 @@
         "name": "ロレッタ",
         "condition": "弓術A",
         "url": "https://gamewith.jp/fefw/577378"
+      },
+      {
+        "name": "アンナ",
+        "condition": "弓術A",
+        "url": "https://www.pegasusknight.com/wiki/fe18/%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88/%E3%82%A2%E3%83%B3%E3%83%8A"
       }
     ]
   },
@@ -14366,5 +14476,31 @@
     "effect": "必殺が非常に高い\n竜有効",
     "requires": "アンスウェラー改",
     "learnable": []
+  },
+  {
+    "id": "368",
+    "name": "魔法指揮++",
+    "skill": "指揮術",
+    "special": false,
+    "cost": 0,
+    "power": 0,
+    "hit": 0,
+    "crit": 0,
+    "range": "1",
+    "target": "-",
+    "effect": "味方の魔力・魔防+5\n（次の自分のフェイズまで）",
+    "requires": null,
+    "learnable": [
+      {
+        "name": "アウロラ",
+        "condition": "指揮術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657770"
+      },
+      {
+        "name": "スミルノス",
+        "condition": "指揮術初期",
+        "url": "https://appmedia.jp/fe_banshisenkou/80657791"
+      }
+    ]
   }
 ]
